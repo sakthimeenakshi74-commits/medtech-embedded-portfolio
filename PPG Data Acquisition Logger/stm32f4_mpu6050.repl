@@ -1,0 +1,8 @@
+using "platforms/cpus/stm32f4.repl"
+
+mpu6050: Mocks.DummyI2CSlave @ i2c1 0x68
+
+adc1: Python.PythonPeripheral @ sysbus 0x40012000
+    size: 0x400
+    initable: false
+    script: "globals()['dr'] = request.Value if (not request.IsRead and request.Offset == 0x4C) else globals().get('dr', 930); request.Value = 0x02 if request.Offset == 0x00 else (globals()['dr'] if request.Offset == 0x4C else 0)"

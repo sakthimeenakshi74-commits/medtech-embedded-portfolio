@@ -1,0 +1,10 @@
+mach create "stm32_mpu"
+machine LoadPlatformDescription @stm32f4_mpu6050.repl
+
+showAnalyzer sysbus.usart2
+
+sysbus LoadELF @Debug/firmware.elf
+
+include @mpu6050_sim.py
+
+start
